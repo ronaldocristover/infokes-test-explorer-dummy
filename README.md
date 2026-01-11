@@ -1,135 +1,105 @@
-# Turborepo starter
+# Infokes Monorepo Project
 
-This Turborepo starter is maintained by the Turborepo core team.
+This is a **Bun-first Monorepo** powered by [Turborepo](https://turbo.build/repo).
 
-## Using this example
+## 1. Stack Overview
 
-Run the following command:
+- **Monorepo Manager**: Turborepo
+- **Package Manager**: Bun
+- **Backend** (`apps/backend`):
+  - Runtime: [Bun](https://bun.sh)
+  - Framework: [ElysiaJS](https://elysiajs.com)
+  - ORM: [Prisma](https://www.prisma.io) (MySQL)
+  - Docs: Swagger/OpenAPI (at `/swagger`)
+- **Frontend** (`apps/web`):
+  - Framework: Vue 3 (Composition API)
+  - Build Tool: Vite
+  - Styling: Tailwind CSS
+  - State: Pinia
 
-```sh
-npx create-turbo@latest
+## 2. Prerequisites
+
+- **Bun** (v1.0+): `curl -fsSL https://bun.sh/install | bash`
+- **MySQL Database**: Ensure you have a running MySQL instance.
+
+## 3. Getting Started
+
+### Installation
+Install dependencies from the root:
+```bash
+bun install
 ```
 
-## What's inside?
+### Database Setup
+The backend requires a MySQL connection.
+1. Go to `apps/backend`:
+   ```bash
+   cd apps/backend
+   ```
+2. Create `.env` from example:
+   ```bash
+   cp .env.example .env
+   ```
+3. Edit `.env` and set your `DATABASE_URL`.
+4. Push schema and seed data:
+   ```bash
+   bunx prisma db push
+   bun run prisma/seed.ts
+   ```
 
-This Turborepo includes the following packages/apps:
+## 4. How to Run (Turborepo)
 
-### Apps and Packages
+From the **root** directory, you can control the entire monorepo.
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+### Development
+Start both Frontend and Backend in parallel:
+```bash
+bun run dev
+```
+- **Fronend**: http://localhost:5173
+- **Backend**: http://localhost:3000
 
 ### Build
-
-To build all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+Build all apps:
+```bash
+bun run build
 ```
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+### Check Types (Optional)
+```bash
+bun run check-types
 ```
 
-### Develop
+## 5. How It Was Created
 
-To develop all apps and packages, run the following command:
+For documentation purposes, here is how this project was constructed:
 
+### A. Monorepo Setup
+Created using `create-turbo` customized for Bun:
+```bash
+npx create-turbo@latest monorepo --package-manager bun --skip-install
 ```
-cd my-turborepo
+*Note: We cleaned up the default `apps/web` and `apps/docs` to start fresh.*
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
+### B. Backend Creation
+Initialized manually in `apps/backend`:
+1. `bun init` to create package.json.
+2. Installed dependencies: `elysia`, `@prisma/client`, `@elysiajs/cors`, `@elysiajs/swagger`.
+3. Initialized Prisma: `bunx prisma init`.
+4. Configured `prisma.config.ts` for Prisma 7 support.
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
+### C. Frontend Creation
+Initialized in `apps/web`:
+1. Created via Vite: `bun create vite web --template vue-ts`.
+2. Installed Tailwind CSS:
+   ```bash
+   bun add -d tailwindcss postcss autoprefixer
+   npx tailwindcss init -p
+   ```
+3. Configured `tailwind.config.js` and `style.css`.
+4. Installed Pinia: `bun add pinia`.
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+### D. Wiring with Turbo
+The `turbo.json` file in the root matches the scripts in each `package.json`:
+- `dev`: running in parallel.
+- `build`: dependency-aware builds.

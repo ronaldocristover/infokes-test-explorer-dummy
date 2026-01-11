@@ -36,3 +36,14 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+*claude
+*CLAUDE.md
+*/**/*.md
+
+# AI Files
+.gemini
+.cursor
+.windsurf
+.copilot
+ai_artifacts

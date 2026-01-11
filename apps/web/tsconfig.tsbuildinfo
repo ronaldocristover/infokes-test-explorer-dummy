@@ -1,0 +1,1 @@
+{"root":["./src/env.d.ts","./src/main.ts","./src/interfaces/folder.interfaces.ts","./src/services/folderService.ts","./src/stores/folderStore.ts","./src/App.vue","./src/components/FolderTreeItem.vue","./src/components/Sidebar.vue"],"version":"5.9.3"}
