@@ -1,4 +1,4 @@
-import { IFolderService } from '../interfaces/folder.interfaces';
+import { IFolderService } from '@repo/types';
 
 export class FolderController {
     constructor(private folderService: IFolderService) { }
@@ -25,4 +25,5 @@ export class FolderController {
         const folderId = parseInt(id);
         return await this.folderService.delete(folderId);
     }
+
 }

@@ -17,6 +17,9 @@ model Folder {
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
 
   @@index([parentId])
+  @@index([parentId, createdAt])
+  @@index([name, parentId])
+  @@index([parentId, name])
   @@map("folders")
 }
 
@@ -34,5 +37,6 @@ model File {
   @@index([name])
   @@index([mimeType])
   @@index([folderId, name])
+  @@index([folderId, createdAt], map: "files_folder_id_created_idx")
   @@map("files")
 }

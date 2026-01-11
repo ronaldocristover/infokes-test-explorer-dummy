@@ -8,7 +8,6 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
 
-// Set faker seed for reproducibility
 faker.seed(123);
 
 async function main() {
@@ -26,7 +25,7 @@ async function main() {
         });
         parentFolders.push(parent);
     }
-    console.log(`✅ Created ${parentFolders.length} parent folders`);
+    console.log(`Created ${parentFolders.length} parent folders`);
 
     let level2Count = 0;
     const level2Folders = [];
@@ -45,7 +44,7 @@ async function main() {
             level2Count++;
         }
     }
-    console.log(`✅ Created ${level2Count} level 2 subfolders`);
+    console.log(`Created ${level2Count} level 2 subfolders`);
 
     let level3Count = 0;
     for (const level2Folder of level2Folders) {
@@ -95,20 +94,16 @@ async function main() {
             totalFiles++;
         }
     }
-    console.log(`✅ Created ${totalFiles} files across all folders`);
+    console.log(`Created ${totalFiles} files across all folders`);
 
     const totalFolders = await prisma.folder.count();
-    console.log(`\n🎉 Seeding completed!`);
-    console.log(`   Folders: ${totalFolders} total`);
-    console.log(`   - 10 parent folders`);
-    console.log(`   - ${level2Count} level 2 subfolders`);
-    console.log(`   - ${level3Count} level 3 subfolders`);
-    console.log(`   Files: ${totalFiles} total`);
+    console.log(`Seeding Compeleted, total ${totalFolders} folders created`)
+
 }
 
 main()
     .catch((e) => {
-        console.error('❌ Error during seeding:', e);
+        console.error('Error during seeding:', e);
         process.exit(1);
     })
     .finally(async () => {

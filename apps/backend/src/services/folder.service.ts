@@ -1,4 +1,4 @@
-import { IFolderRepository, IFolderService } from '../interfaces/folder.interfaces';
+import { IFolderRepository, IFolderService } from '@repo/types';
 import type { Folder } from '@repo/types';
 
 export class FolderService implements IFolderService {
@@ -19,4 +19,5 @@ export class FolderService implements IFolderService {
     async delete(id: number): Promise<Folder> {
         return this.folderRepository.delete(id);
     }
+
 }

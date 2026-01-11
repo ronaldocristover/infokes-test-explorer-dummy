@@ -11,7 +11,8 @@ export default defineConfig({
     datasource: {
         url: process.env["DATABASE_URL"],
     },
-    adapter,
+    // @ts-ignore
+    adapter: adapter as any,
     migrations: {
         seed: 'bun ./prisma/seed.ts',
     },

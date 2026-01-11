@@ -13,26 +13,25 @@ const folderController = new FolderController(folderService);
 const app = new Elysia()
     .use(cors())
     .use(swagger())
-    // Logger Middleware
     .onRequest(({ request }) => {
         console.log(`[${new Date().toISOString()}] ${request.method} ${request.url}`);
     })
-    // Security Headers Middleware
     .onAfterHandle(({ set }) => {
         set.headers['X-Content-Type-Options'] = 'nosniff';
         set.headers['X-Frame-Options'] = 'DENY';
         set.headers['X-XSS-Protection'] = '1; mode=block';
     })
-    // Global Error Handler
     .onError(({ code, error, set }) => {
         console.error(`[ERROR] ${code}:`, error);
+
+        const err = error as any;
 
         if (code === 'NOT_FOUND') {
             set.status = 404;
             return {
                 success: false,
                 message: 'Resource not found',
-                error: error.message
+                error: err.message || 'Unknown error'
             };
         }
 
@@ -40,10 +39,9 @@ const app = new Elysia()
         return {
             success: false,
             message: 'Internal Server Error',
-            error: error.message
+            error: err.message || 'Unknown error'
         };
     })
-    // Root Endpoint
     .get('/', () => ({
         name: 'Infokes Backend API',
         version: '1.0.0'
