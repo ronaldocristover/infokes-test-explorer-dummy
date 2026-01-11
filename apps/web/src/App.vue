@@ -21,7 +21,6 @@ function onSidebarFolderSelect(folder: Folder) {
 }
 
 function onGridFolderSelect(folder: Folder) {
-  // From grid, we want to ensure the sidebar path is expanded
   store.expandPathTo(folder.id);
   loadFolderDetails(folder);
 }
@@ -68,8 +67,7 @@ function getFileIcon(mimeType: string): string {
       @select-folder="onSidebarFolderSelect"
       @toggle-expand="store.toggleExpand"
     />
-    
-    <!-- Main Content -->
+
     <main class="flex-1 overflow-y-auto">
       <div class="p-6">
         <div v-if="displayFolder">
@@ -77,19 +75,17 @@ function getFileIcon(mimeType: string): string {
             <span class="text-4xl">📁</span>
             {{ displayFolder.name }}
           </h1>
-          
-          <!-- Loading state for folder details -->
+
           <div v-if="store.loadingDetails" class="text-center py-12">
             <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
             <p class="mt-4 text-gray-600">Loading folder contents...</p>
           </div>
-          
+
         <div v-else-if="store.error" class="text-center py-12 text-red-600">
             <p>Error loading folder contents: {{ store.error }}</p>
         </div>
 
           <div v-else>
-            <!-- Subfolders Section -->
             <div v-if="displayFolder.children && displayFolder.children.length" class="mb-8">
               <h2 class="text-lg font-semibold text-gray-700 mb-4 flex items-center gap-2">
                 <span>📂</span>
@@ -109,8 +105,7 @@ function getFileIcon(mimeType: string): string {
                 </div>
               </div>
             </div>
-            
-            <!-- Files Section -->
+
             <div v-if="displayFolder.files && displayFolder.files.length" class="mb-8">
               <h2 class="text-lg font-semibold text-gray-700 mb-4 flex items-center gap-2">
                 <span>📄</span>
@@ -154,8 +149,7 @@ function getFileIcon(mimeType: string): string {
                 </table>
               </div>
             </div>
-            
-            <!-- Empty state -->
+
             <div v-if="(!displayFolder.children || !displayFolder.children.length) && (!displayFolder.files || !displayFolder.files.length)" class="text-gray-400 text-center py-12">
               <span class="text-5xl mb-4 block">📂</span>
               <p class="text-lg">This folder is empty</p>

@@ -1,9 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { FolderService } from '../services/folderService'
-import type { Folder } from '@repo/types' // Import for internal usage in store
-
-export type { Folder, File } from '@repo/types' // Re-export for components
+import type { Folder } from '@repo/types'
 
 export const useFolderStore = defineStore('folder', () => {
     const folders = ref<Folder[]>([])
@@ -49,7 +47,6 @@ export const useFolderStore = defineStore('folder', () => {
     }
 
     function expandPathTo(folderId: number) {
-        // Create new Set from existing to trigger reactivity reliably
         const newSet = new Set(expandedFolderIds.value);
 
         let currentId: number | null | undefined = folderId;

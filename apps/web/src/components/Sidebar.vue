@@ -57,6 +57,8 @@ const rootFolders = computed(() => {
   return props.folders.filter(folder => !folder.parentId);
 });
 
+
+
 function handleSelectFolder(folder: Folder) {
   emit('select-folder', folder);
 }

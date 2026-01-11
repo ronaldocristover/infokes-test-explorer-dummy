@@ -6,20 +6,16 @@
       :class="{ 'bg-blue-50 text-blue-700': isSelected }"
       :style="{ paddingLeft: `${depth * 12 + 12}px` }"
     >
-      <!-- Expand/Collapse Icon -->
       <span v-if="hasChildren" class="text-xs w-4 flex-shrink-0">
         {{ isExpanded ? '▼' : '▶' }}
       </span>
       <span v-else class="w-4 flex-shrink-0"></span>
-      
-      <!-- Folder Icon -->
+
       <span class="text-lg flex-shrink-0">📁</span>
-      
-      <!-- Folder Name -->
+
       <span class="text-sm font-medium truncate flex-1">{{ folder.name }}</span>
     </button>
-    
-    <!-- Children (recursively rendered) -->
+
     <div v-if="isExpanded && hasChildren" class="mt-1">
       <FolderTreeItem
         v-for="child in folder.children"
