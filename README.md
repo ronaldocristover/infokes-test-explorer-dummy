@@ -2,6 +2,13 @@
 
 This is a **Bun-first Monorepo** powered by [Turborepo](https://turbo.build/repo).
 
+## About Infokes
+
+Infokes is a **file explorer application** built with modern web technologies. It provides a clean, intuitive interface for managing and navigating folder hierarchies, similar to traditional file explorers but optimized for the web.
+
+![Infokes File Explorer](/@infokes-capture.png)
+
+
 ### Stack Overview
 - Monorepo Manager: Turbo Repo
 - Runtime: Bun
