@@ -2,27 +2,19 @@
 
 This is a **Bun-first Monorepo** powered by [Turborepo](https://turbo.build/repo).
 
-## 1. Stack Overview
-
-- **Monorepo Manager**: Turborepo
-- **Package Manager**: Bun
-- **Backend** (`apps/backend`):
-  - Runtime: [Bun](https://bun.sh)
-  - Framework: [ElysiaJS](https://elysiajs.com)
-  - ORM: [Prisma](https://www.prisma.io) (MySQL)
+### Stack Overview
+- Monorepo Manager: Turbo Repo
+- Runtime: Bun
+- Backend (apps/backend):
+  - Framework: ElysiaJS
+  - Database: PostgreSQL with Prisma ORM
+  - Cache: Redis (ioredis)
   - Docs: Swagger/OpenAPI (at `/swagger`)
-- **Frontend** (`apps/web`):
-  - Framework: Vue 3 (Composition API)
+- Frontend (apps/web):
+  - Framework: Vue 3
   - Build Tool: Vite
   - Styling: Tailwind CSS
   - State: Pinia
-
-## 2. Prerequisites
-
-- **Bun** (v1.0+): `curl -fsSL https://bun.sh/install | bash`
-- **MySQL Database**: Ensure you have a running MySQL instance.
-
-## 3. Getting Started
 
 ### Installation
 Install dependencies from the root:
@@ -31,7 +23,7 @@ bun install
 ```
 
 ### Database Setup
-The backend requires a MySQL connection.
+The backend requires a PostgreSQL connection.
 1. Go to `apps/backend`:
    ```bash
    cd apps/backend
@@ -40,11 +32,14 @@ The backend requires a MySQL connection.
    ```bash
    cp .env.example .env
    ```
-3. Edit `.env` and set your `DATABASE_URL`.
+3. Edit `.env` and set your environment variables:
+   - `DATABASE_URL` - PostgreSQL connection string (required)
+   - `DATABASE_READ_URL` - Read replica URL (optional)
+   - `REDIS_URL` - Redis connection URL (optional, defaults to `redis://localhost:6379`)
 4. Push schema and seed data:
    ```bash
    bunx prisma db push
-   bun run prisma/seed.ts
+   bun run seed
    ```
 
 ## 4. How to Run (Turborepo)
@@ -70,9 +65,7 @@ bun run build
 bun run check-types
 ```
 
-## 5. How It Was Created
-
-For documentation purposes, here is how this project was constructed:
+## How to
 
 ### A. Monorepo Setup
 Created using `create-turbo` customized for Bun:
